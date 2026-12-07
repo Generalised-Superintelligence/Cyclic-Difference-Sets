@@ -159,7 +159,7 @@ theorem no_fixed (hE : IsCyclicDifferenceSet 2869 240 20 E)
   rw [sumTo_mul_left, sumTo_add, sumTo_const, hsum, hsq'] at hle
   omega
 
-/-- If 20 is a multiplier of a cyclic `(2869, 240, 20)` difference set, we reach a contradiction.
+/-- A cyclic `(2869, 240, 20)` difference set of which 20 is a multiplier gives a contradiction.
 No other assumption is used. -/
 theorem no_difference_set_of_multiplier (hD : IsCyclicDifferenceSet 2869 240 20 D)
     (h20 : IsMultiplier 2869 20 D) : False := by

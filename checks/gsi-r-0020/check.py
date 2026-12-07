@@ -4,7 +4,7 @@
 Pure Python 3 (standard library only), exact integer arithmetic throughout.  Mathematics:
 https://generalised.si/research/open-cyclic-difference-sets
 
-  python3 check.py                run everything (about one minute); exit status 0 only if every check passes
+  python3 check.py                run everything (about 40 seconds); exit status 0 only if every check passes
   python3 check.py --skip-search  leave out the one exhaustive enumeration (the orbit unions for (1111,186,31))
 
 What it checks: the arithmetic hypotheses of every argument in the paper, the finite steps of the two hand proofs,

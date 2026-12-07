@@ -1,0 +1,20 @@
+[1] the files
+  30100 cyclic rows, 1072 abelian rows
+[2] Mann certificates
+  none of the 31172 rows has one
+[3] certificates
+  7760 rows: no image in the recorded Z_w (26 s)
+[4] controls
+  60 difference sets built here (Paley, twin-prime, Singer): statements hold at every w | v, none excluded
+[5] tallies and digests
+  abelian excluded congruence certificate           40
+  abelian undecided                               1032
+  cyclic excluded congruence certificate          7720
+  cyclic excluded paper paper                       21
+  cyclic undecided                               22359
+  2 SHA-256 digests match SHA256SUMS
+[6] the table
+  the rows are the 30100 cyclic and 1072 abelian Open rows of the table
+  none of the 31551 rows marked Yes or All has a Mann certificate
+  165 listed cyclic sets with v <= 5000: statements hold at every w | v, none excluded
+ALL CHECKS PASSED (36 s)

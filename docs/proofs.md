@@ -104,7 +104,7 @@ These are evaluated with `decide` or `decide +kernel`; everything else is ordina
   b ≤ 151 [`sq_table`].
 - (2380, 7, 183, 2): the 49 sums of 340 pair counts and the symmetry of their values
   [`pairs_sum`, `corrVal_neg`]; in F₃[ℤ/49], e (B B̄) = 0, ē = e and the conditions of the
-  Frobenius lemma [`e3_W`, `e3_rev`, `frob3`]; 33²¹ ≡ −1 and 33⁴² ≡ 1 (mod 49) [`pow_21`,
+  Frobenius lemma [`e3_W`, `e3_rev`, `frob3`]; with 33 = 3⁻¹ mod 49, 33²¹ ≡ −1 and 33⁴² ≡ 1 (mod 49) [`pow_21`,
   `pow_42`]; and x⁷T₇ = T₇ and T̄₇ = T₇ in ℤ[ℤ/49] [`T7_mono`, `T7_rev`].
 
 `lake build` in `lean/` builds everything in a few seconds and prints the axioms of the three main
