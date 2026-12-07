@@ -1,9 +1,11 @@
 # Cyclic difference sets
 
 Checkers and data for three GSI papers on cyclic difference sets and cyclic relative difference
-sets. [GSI-R-0020](https://generalised.si/research/open-cyclic-difference-sets): no cyclic
-difference set exists for ten parameter sets with k ≤ 300 listed open in the La Jolla repository,
-from (469, 208, 92) to (2869, 240, 20).
+sets, and Lean proofs of two cases: (2869, 240, 20), assuming the Second Multiplier Theorem, and
+(2380, 183, 14) with n = 7.
+[GSI-R-0020](https://generalised.si/research/open-cyclic-difference-sets): no cyclic difference set
+exists for ten parameter sets with k ≤ 300 listed open in the La Jolla repository, from
+(469, 208, 92) to (2869, 240, 20).
 [GSI-R-0004](https://generalised.si/research/cyclic-difference-set-465): no cyclic (465, 145, 45)
 difference set exists, and so none exists in any abelian group of order 465.
 [GSI-R-0012](https://generalised.si/research/singer-relative-difference-sets): no cyclic relative
@@ -25,6 +27,7 @@ its reduction modulo m, an (m, k, nλ) difference set. GSI's discovery engine fo
 
 | Path | What it checks | Command | Time |
 |---|---|---|---|
+| `lean/` | in Lean 4: no cyclic (2869, 240, 20) difference set, assuming the Second Multiplier Theorem; no cyclic (2380, 7, 183, 2) relative difference set, that is (2380, 183, 14) with n = 7 | `lake build` | 5 s |
 | `checks/gsi-r-0020/check.py` | the parameters and classical tests of the ten cases, multiplier groups and orbits, ideal counts, the images of (1925, 260, 35) at ℤ/5, ℤ/7 and ℤ/11, the finite steps of the hand proofs for (2869, 240, 20) and (469, 208, 92), the three lists in `data/`, and the unions of orbits for (1111, 186, 31), with controls | `python3 check.py` | 37 s |
 | `checks/gsi-r-0020/check.py` | the same without the one enumeration | `python3 check.py --skip-search` | 4.4 s |
 | `checks/gsi-r-0004/make_S31.py` | rebuilds `data/S31.txt`, the 21,328 candidates, from the 729 representatives; prints `729 45198 21328` and the digest listed in `SHA256SUMS` | `python3 make_S31.py` | 0.2 s |
@@ -35,6 +38,44 @@ its reduction modulo m, an (m, k, nλ) difference set. GSI's discovery engine fo
 | `checks/gsi-r-0004/ds3/ds1111.py` | (1111, 111, 11): the unions of orbits of the multiplier 5 | `python3 ds3/ds1111.py` | 3.7 s |
 | `checks/gsi-r-0012/step1.py` | the four Singer parameter sets, the primes dividing λ, and the arithmetic of (2380, 183, 14) with n = 7 | `python3 step1.py` | under 0.1 s |
 | `checks/gsi-r-0012/verify_objects.py` | a (364, 2, 243, 81) relative difference set in ℤ/728 and its projection, a (364, 243, 162) difference set; a control, not one of the eight cases | `python3 verify_objects.py` | under 0.1 s |
+
+## The Lean proofs
+
+```lean
+namespace CyclicDifferenceSets
+
+theorem V2869.no_cyclic_difference_set (hMT : SecondMultiplierTheorem) :
+    ¬ ∃ D : Nat → Bool, IsCyclicDifferenceSet 2869 240 20 D
+
+theorem V2869.no_difference_set_of_multiplier {D : Nat → Bool}
+    (hD : IsCyclicDifferenceSet 2869 240 20 D) (h20 : IsMultiplier 2869 20 D) : False
+
+theorem RDS2380.no_relative_difference_set :
+    ¬ ∃ R : Nat → Bool, IsCyclicRDS 2380 7 183 2 R
+```
+
+A subset of ℤ/v is a function `Nat → Bool`. `IsCyclicDifferenceSet` and `IsCyclicRDS` are the
+definitions above, stated in [`Basic.lean`](lean/CyclicDifferenceSets/Basic.lean); the kernel of
+`IsCyclicRDS m n k λ` is the subgroup of multiples of m. `SecondMultiplierTheorem` states the
+Second Multiplier Theorem (Hall 1956, Menon 1960; Result 1.3 of Gordon and Schmidt's survey of the
+multiplier conjecture) for cyclic groups. It is a hypothesis, not proved, and the first theorem
+uses no other published result; the second is the same proof from the multiplier property alone,
+without the Second Multiplier Theorem. The third has no hypothesis. The proofs are described in [`docs/proofs.md`](docs/proofs.md).
+
+| File | Content |
+|---|---|
+| `Sum.lean` | finite sums of natural numbers and their rearrangements |
+| `Basic.lean` | difference sets, relative difference sets, multipliers, the Second Multiplier Theorem |
+| `Image.lean` | images in a quotient ℤ/w, their sums and autocorrelations; fixed translates; orbit tables |
+| `GroupRing.lean` | the group ring R[ℤ/m]: conjugation, the Frobenius map, reduction modulo p |
+| `V2869.lean` | (2869, 240, 20) |
+| `RDS2380.lean` | (2380, 7, 183, 2) |
+
+The proofs use core Lean 4.35.0 and nothing else: no Mathlib, no `sorry`, no `native_decide`. The
+finite checks are run by the kernel with `decide` or `decide +kernel`. Every main theorem depends only on the
+axioms `propext`, `Classical.choice` and `Quot.sound`; `lake build` prints the list for each.
+`Sum.lean`, `Image.lean` and `GroupRing.lean` follow the Lean proofs in
+[Cyclic-Hadamard](https://github.com/Generalised-Superintelligence/Cyclic-Hadamard).
 
 ## The checkers
 
@@ -72,8 +113,10 @@ included. Its recorded output is `aux/lajolla_smallest.out`.
   programs. Five were not re-derived by a separate verifier, and none of the six can be checked from
   the published files; the files cover (2380, 183, 14) with n = 7 and a control. (364, 121, 40) with
   n = 5 has no human-readable proof. Non-cyclic abelian groups of order mn are not treated.
+- Lean 4: only (2869, 240, 20), assuming the Second Multiplier Theorem, and (2380, 183, 14) with
+  n = 7 are formalised. The other results of the three papers, the Second Multiplier Theorem and
+  the reduction of Elliott and Butson to a kernel of prime order are not.
 - The discovery engine that found these results is not published.
-- Lean 4 proofs are in preparation.
 
 ## Citation
 

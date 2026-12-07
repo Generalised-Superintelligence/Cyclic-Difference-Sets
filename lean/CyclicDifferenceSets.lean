@@ -1,0 +1,6 @@
+import CyclicDifferenceSets.V2869
+import CyclicDifferenceSets.RDS2380
+
+#print axioms CyclicDifferenceSets.V2869.no_difference_set_of_multiplier
+#print axioms CyclicDifferenceSets.V2869.no_cyclic_difference_set
+#print axioms CyclicDifferenceSets.RDS2380.no_relative_difference_set

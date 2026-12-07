@@ -1,0 +1,5 @@
+name = "CyclicDifferenceSets"
+defaultTargets = ["CyclicDifferenceSets"]
+
+[[lean_lib]]
+name = "CyclicDifferenceSets"
